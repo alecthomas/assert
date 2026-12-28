@@ -129,10 +129,10 @@ The decision for each function was:
 - `Zero(t, value)` -> make type safe, keep
 - `Panics(t, f)` -> useful, keep
 - `EqualError(t, a, b)` -> useful, keep
-- `Nil(t, value)` -> frequently used, keep
 
 ### Not keeping, replace with ...
 
+- `Nil(t, value)` - use `NoError(t, err)` for errors or `True(t, value == nil)` for a nil check on a pointer, slice or map.
 - `ElementsMatch(t, a, b)` - use [peterrk/slices](https://github.com/peterrk/slices) or stdlib sort support once it lands.
 - `IsType(t, a, b)` -> `require.Equal(t, reflect.TypeOf(a).String(), reflect.TypeOf(b).String())`
 - `FileExists()` -> very little use, drop
